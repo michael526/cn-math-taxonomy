@@ -1,6 +1,6 @@
 // app.js — hash router, shell chrome, boot.
 
-import { loadCore, el, DATA_VERSION, subjectFromId } from './store.js';
+import { loadCore, el, DATA_VERSION, subjectFromId, toast } from './store.js';
 import { renderHome } from './home.js';
 import { renderExplore } from './explore.js';
 import { renderDiagnose } from './diagnose.js';
@@ -109,11 +109,53 @@ function setFootVersion() {
   if (f) f.textContent = `数据版本 ${DATA_VERSION.commit}（${DATA_VERSION.date}）`;
 }
 
+// ---------- theme (light / dark, remembers the user's choice) ----------
+const THEME_KEY = 'kg.theme.v1';
+const darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+function savedTheme() {
+  try {
+    const t = JSON.parse(localStorage.getItem(THEME_KEY));
+    return t === 'light' || t === 'dark' ? t : null;
+  } catch { return null; }
+}
+function effectiveTheme() {
+  const t = savedTheme();
+  if (t) return t;
+  return darkMQ && darkMQ.matches ? 'dark' : 'light';
+}
+function applyTheme() {
+  const t = savedTheme();
+  if (t) document.documentElement.dataset.theme = t;
+  else delete document.documentElement.dataset.theme;
+  const eff = effectiveTheme();
+  const btn = document.getElementById('themebtn');
+  if (btn) {
+    const label = eff === 'dark' ? '切换到浅色主题' : '切换到深色主题';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  }
+  const meta = document.getElementById('meta-theme');
+  if (meta) meta.setAttribute('content', eff === 'dark' ? '#0f1918' : '#f4f6f1');
+}
+function initTheme() {
+  applyTheme();
+  const btn = document.getElementById('themebtn');
+  if (btn) btn.addEventListener('click', () => {
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+    applyTheme();
+    toast(next === 'dark' ? '已切换到深色主题' : '已切换到浅色主题');
+  });
+  if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', () => applyTheme());
+}
+
 // ---------- boot ----------
 window.addEventListener('hashchange', route);
 window.addEventListener('online', updateNet);
 window.addEventListener('offline', updateNet);
 
+initTheme();
 updateNet();
 setFootVersion();
 view.innerHTML = '<div class="loading"><span class="dot"></span>正在载入知识图谱…</div>';

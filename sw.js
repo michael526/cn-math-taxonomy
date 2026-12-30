@@ -1,7 +1,7 @@
 // sw.js — offline-first service worker for the knowledge-graph PWA.
 // Precaches the app shell and the whole dataset (≈20 MB) so everything works offline.
 
-const VERSION = 'kg-pwa-v3-2026-12-30';
+const VERSION = 'kg-pwa-v4-2026-12-30';
 const CACHE = VERSION;
 
 self.addEventListener('install', (event) => {

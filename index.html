@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>知识图谱</title>
   <meta name="description" content="中小学 13 个学科的知识图谱与自适应前置诊断：顺着先修关系找到卡住你的那一步。离线可用。">
-  <meta name="theme-color" content="#f4f6f1">
+  <meta name="theme-color" content="#f4f6f1" id="meta-theme">
+  <script>
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('kg.theme.v1'));
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -37,6 +45,10 @@
       <a href="#/practice" data-nav="/practice">练习</a>
       <a href="#/mistakes" data-nav="/mistakes">错题本</a>
     </nav>
+    <button class="themebtn" id="themebtn" type="button" aria-label="切换深色/浅色主题" title="切换深色/浅色主题">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
     <span class="netpill" id="netpill" role="status" aria-live="polite">在线</span>
   </header>
 
