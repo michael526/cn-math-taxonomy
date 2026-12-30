@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>知识图谱</title>
+  <meta name="description" content="中小学 13 个学科的知识图谱与自适应前置诊断：顺着先修关系找到卡住你的那一步。离线可用。">
+  <meta name="theme-color" content="#f4f6f1">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="知识图谱">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到正文</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="知识图谱首页">
+      <svg class="brand-glyph" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M8 22 L16 7 L24 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 22 C 13 22, 19 22, 24 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/>
+        <circle cx="16" cy="7" r="3" fill="currentColor"/>
+        <circle cx="8" cy="22" r="3" fill="currentColor"/>
+        <circle cx="24" cy="22" r="3" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">知识图谱</span>
+      <span class="brand-tag">K-12 知识点 · 先修关系 · 诊断</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#/" data-nav="/">首页</a>
+      <a href="#/explore" data-nav="/explore">图谱</a>
+      <a href="#/diagnose" data-nav="/diagnose">诊断</a>
+      <a href="#/practice" data-nav="/practice">练习</a>
+      <a href="#/mistakes" data-nav="/mistakes">错题本</a>
+    </nav>
+    <span class="netpill" id="netpill" role="status" aria-live="polite">在线</span>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="sitefoot">
+    <span>数据来源：<a href="https://github.com/michael526/cn-math-taxonomy" target="_blank" rel="noopener">michael526/cn-math-taxonomy</a>（CC BY-NC 4.0 · 非商业使用需署名）</span>
+    <span class="foot-sep">·</span>
+    <span id="foot-version"></span>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>此应用需要启用 JavaScript。</noscript>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

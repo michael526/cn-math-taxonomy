@@ -1,0 +1,101 @@
+{
+ "subjects": {
+  "math": {
+   "name": "数学",
+   "topics": 891,
+   "deps": 1499,
+   "questions": 3732,
+   "standards": 289
+  },
+  "chinese": {
+   "name": "语文",
+   "topics": 827,
+   "deps": 1148,
+   "questions": 3308,
+   "standards": 52
+  },
+  "english": {
+   "name": "英语",
+   "topics": 803,
+   "deps": 1049,
+   "questions": 3212,
+   "standards": 116
+  },
+  "physics": {
+   "name": "物理",
+   "topics": 269,
+   "deps": 637,
+   "questions": 1076,
+   "standards": 191
+  },
+  "chemistry": {
+   "name": "化学",
+   "topics": 147,
+   "deps": 285,
+   "questions": 588,
+   "standards": 86
+  },
+  "biology": {
+   "name": "生物",
+   "topics": 201,
+   "deps": 342,
+   "questions": 804,
+   "standards": 52
+  },
+  "history": {
+   "name": "历史",
+   "topics": 254,
+   "deps": 513,
+   "questions": 1016,
+   "standards": 53
+  },
+  "geography": {
+   "name": "地理",
+   "topics": 178,
+   "deps": 302,
+   "questions": 712,
+   "standards": 51
+  },
+  "morality": {
+   "name": "道德与法治",
+   "topics": 269,
+   "deps": 386,
+   "questions": 1076,
+   "standards": 23
+  },
+  "science": {
+   "name": "科学",
+   "topics": 409,
+   "deps": 635,
+   "questions": 1636,
+   "standards": 111
+  },
+  "politics": {
+   "name": "思想政治",
+   "topics": 153,
+   "deps": 252,
+   "questions": 612,
+   "standards": 67
+  },
+  "ai_literacy": {
+   "name": "人工智能素养",
+   "topics": 36,
+   "deps": 60,
+   "questions": 144,
+   "standards": 36
+  },
+  "coding": {
+   "name": "编程",
+   "topics": 10,
+   "deps": 9,
+   "questions": 40,
+   "standards": 0
+  }
+ },
+ "total": {
+  "topics": 4447,
+  "deps": 7117,
+  "questions": 17956,
+  "standards": 1158
+ }
+}
